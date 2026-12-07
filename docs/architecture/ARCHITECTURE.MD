@@ -10,6 +10,75 @@ Monolito modular con frontend y backend separados:
 - **Archivos de usuario**: las fotos de perfil se almacenan bajo `src/backend/media/`; SQLite guarda su ruta relativa.
 - Comunicación solo vía **API REST en `/api/`** con autenticación por **token**.
 
+## Estilo visual de las pantallas
+
+Todas las pantallas del frontend deben mantener la identidad visual definida
+en los mockups de [`docs/pantallas.pen`](../pantallas.pen) y conservar una
+estética **pixel-art retro, oscura y funcional**, adecuada para el uso diario
+en la cafetería. Los mockups son la referencia de composición, jerarquía y
+distribución; los estilos implementados en
+[`src/frontend/src/index.css`](../../src/frontend/src/index.css) son la fuente
+de verdad para el comportamiento visual del sistema.
+
+### Principios visuales
+
+- Mantener una composición simple, legible y centrada en la tarea principal
+  de cada pantalla.
+- Usar fondos oscuros, paneles claramente delimitados y bordes visibles para
+  separar áreas de contenido.
+- Respetar la estética pixel-art: controles rectangulares, bordes definidos,
+  jerarquía tipográfica marcada y evitar elementos visuales innecesariamente
+  ornamentales.
+- Mantener consistencia entre pantallas en botones, inputs, tarjetas, navbar,
+  footer, mensajes y títulos.
+- Las nuevas pantallas deben seguir la estructura y proporciones del mockup
+  correspondiente, adaptándose a ventanas angostas sin perder el orden de la
+  información.
+
+### Tipografía
+
+- La tipografía global es **Workbench**, de estética pixel-art retro.
+- Se carga desde `@fontsource/workbench` en
+  `src/frontend/src/main.jsx`.
+- Debe aplicarse mediante `font-family: inherit` en botones, inputs,
+  selects, textareas y demás controles para evitar mezclas tipográficas.
+- La jerarquía se establece principalmente mediante tamaño, color, espaciado
+  y peso sintético cuando sea necesario; no se deben introducir tipografías
+  alternativas sin una decisión documentada.
+
+### Paleta base
+
+Los colores principales se definen como variables CSS en `index.css` y deben
+reutilizarse en lugar de crear colores aislados:
+
+| Uso | Variable | Valor |
+|---|---|---|
+| Fondo general | `--bg` | `#111118` |
+| Fondo de tarjetas y controles | `--bg-card` | `#1a1a24` |
+| Texto principal | `--text` | `#d0d0d8` |
+| Texto secundario | `--text-secondary` | `#88889a` |
+| Acento principal | `--accent` | `#4aaa8a` |
+| Acento claro | `--accent-dark` | `#6accaa` |
+| Bordes | `--border` / `--border-light` | `#2a2a3a` / `#3a3a4a` |
+| Error | `--danger` | `#d45a5a` |
+
+Los mensajes de advertencia y error deben conservar una diferencia visual
+clara: el ámbar comunica datos faltantes o advertencias y el rojo comunica
+errores. Ambos deben seguir el patrón de cajas y textos jerarquizados usado
+en los formularios.
+
+### Criterio para incorporar nuevas pantallas
+
+Antes de implementar una pantalla nueva se debe:
+
+1. Identificar su frame correspondiente en `docs/pantallas.pen`.
+2. Documentar su comportamiento y sus elementos en una spec dentro de
+   `docs/specs/`.
+3. Reutilizar las clases y variables de `index.css` siempre que sea posible.
+4. Agregar estilos nuevos solo cuando el mockup o la funcionalidad lo
+   requieran, manteniendo la misma paleta, tipografía, espaciado y tratamiento
+   de estados.
+
 ## Topología de ejecución
 
 ### Producción / uso diario — un solo servidor

@@ -43,11 +43,15 @@ proyectoStock/
 - [`docs/architecture/ARCHITECTURE.MD`](./docs/architecture/ARCHITECTURE.MD) — arquitectura del sistema: estructura del repositorio, modelo de datos, API REST, flujos y decisiones.
 - [`docs/specs/0000-index.md`](./docs/specs/0000-index.md) — índice de specs; cada funcionalidad tiene su spec propia en `docs/specs/`.
 
-## Restricción de acceso — `docs/requerimientos/implementados/`
+## Cómo se trabaja
+
+Reglas de trabajo del proyecto: cómo se redactan los requerimientos, quién puede ver qué y cómo se organizan las ramas.
+
+### Restricción de acceso — `docs/requerimientos/implementados/`
 
 `docs/requerimientos/implementados/` es **solo para el usuario**. La IA no puede leer esa carpeta — ni listar ni abrir sus archivos — a menos que el usuario lo permita explícitamente. La restricción aplica a cualquier herramienta de lectura (Read, Grep, Glob, scripts) y también a los subagentes. Si necesitás información que esté guardada ahí, pedila al usuario en lugar de leer los archivos.
 
-## Requerimientos — formato obligatorio
+### Requerimientos — formato obligatorio
 
 Todos los requerimientos de `docs/requerimientos/` (tanto `implementados/` como `por-implementar/`) se redactan con el formato de los REQ-LOGIN (modelo: `docs/requerimientos/implementados/REQ-LOGIN-01-portada-acceso.md`), **un requerimiento por archivo**.
 
@@ -75,6 +79,11 @@ Todos los requerimientos de `docs/requerimientos/` (tanto `implementados/` como 
 9. `## 9. Decisiones` (o *Decisiones resueltas*) — tabla `| # | Punto | Decisión |` con las decisiones acordadas y quién las tomó (p. ej. **Confirmado (usuario):**, **Decisión (mi llamada):**).
 
 En los IDs, `<N>` es el número del requerimiento (`01`, `02`, …) y `<M>` un consecutivo interno del propio requerimiento (p. ej. `RF-2.7`, `UC-02.1`, `CA-2.4`). El encabezado y las 9 secciones se conservan también al actualizar un requerimiento existente. Las referencias a otros requerimientos se hacen con enlaces relativos entre archivos.
+
+### Ramas
+
+- Las ramas que tienen `implementacion` en el nombre son para implementar requerimientos: **solo se puede implementar un requerimiento por rama**. Si hay más de un requerimiento para implementar, se usa una rama por requerimiento.
+- Las ramas que tienen `Doc` en el nombre son solo para escribir documentación. Usarlas no es obligatorio.
 
 ## Superpowers — archivos y skills globales
 
