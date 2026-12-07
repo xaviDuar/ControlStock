@@ -85,6 +85,12 @@ describe('REQ-INV-01 listado de lotes en /inventario', () => {
     const filaB = screen.getByText('Jamón cocido').closest('.lotes-row');
     expect(within(filaA).getAllByText('—')).toHaveLength(1);
     expect(within(filaB).getAllByText('—')).toHaveLength(1);
+    expect([...filaA.children].map(c => c.textContent)).toEqual([
+      'Leche entera', 'Refrigerado', '72 HS', '03/10/2026', '05/10/2026', '2', '—', '',
+    ]);
+    expect([...filaB.children].map(c => c.textContent)).toEqual([
+      'Jamón cocido', 'Refrigerado', '5 días', '02/10/2026', '—', '4', 'unidad', '',
+    ]);
   });
 
   test('CA-1.7 la columna Medición muestra la unidad cargada', async () => {
@@ -93,6 +99,7 @@ describe('REQ-INV-01 listado de lotes en /inventario', () => {
 
     const filaB = (await screen.findByText('Jamón cocido')).closest('.lotes-row');
     expect(within(filaB).getByText('unidad')).toBeTruthy();
+    expect(filaB.children[6].textContent).toBe('unidad');
   });
 
   test('CA-1.1 los formatos de fila siguen el mockup', async () => {
