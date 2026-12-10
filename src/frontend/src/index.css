@@ -371,7 +371,7 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
 }
 
-.product-row .prod-name {
+.prod-name {
   font-weight: bold;
   color: var(--accent-dark);
   font-size: 0.85rem;
@@ -428,7 +428,7 @@ input:focus, select:focus, textarea:focus {
   border: 2px solid var(--border);
   padding: 14px 18px;
   display: grid;
-  grid-template-columns: 1.4fr 1.2fr 1fr 1fr 0.6fr 0.8fr 1fr;
+  grid-template-columns: 2.8fr 1.5fr 0.8fr 1fr 1fr 0.6fr 0.7fr 0.9fr;
   gap: 10px;
   align-items: center;
   transition: border-color 0.1s;
@@ -442,6 +442,10 @@ input:focus, select:focus, textarea:focus {
 .lotes-row .lotes-cond {
   color: var(--text);
   font-size: 0.72rem;
+}
+
+.lotes-row .lotes-alerta {
+  min-height: 1em;
 }
 
 .lotes-header {

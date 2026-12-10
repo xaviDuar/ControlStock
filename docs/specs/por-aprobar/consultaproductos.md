@@ -25,10 +25,10 @@ Funcionalidad que **permite ver el catálogo de productos que vende la franquici
 
 | Parte | Archivo | Rol |
 |---|---|---|
-| Página | `src/frontend/src/pages/InventoryPage.jsx` | Estado (`tipos`, `query`, `loading`, `error`), `useEffect` que llama a `fetchTipos(query)`, render de la tabla |
+| Página | `src/frontend/src/pages/ProductosPage.jsx` | Estado (`tipos`, `query`, `loading`, `error`), `useEffect` que llama a `fetchTipos(query)`, render de la tabla |
 | Cliente API | `src/frontend/src/api/client.js` | `fetchTipos(query)` → `GET /api/tipos/?search=<q>`; agrega `Authorization: Token` |
 | Celda de dato | `src/frontend/src/components/DataCell.jsx` | Muestra cada valor de vencimiento (o placeholder) |
-| Ruta protegida | `src/frontend/src/App.jsx` | `/inventario` envuelta en `ProtectedRoute` |
+| Ruta protegida | `src/frontend/src/App.jsx` | `/productos` envuelta en `ProtectedRoute` |
 
 ### Backend (Django + DRF)
 
@@ -42,7 +42,7 @@ Funcionalidad que **permite ver el catálogo de productos que vende la franquici
 ### Flujo paso a paso
 
 1. El usuario abre `/productos` con sesión.
-2. `InventoryPage` monta el `useEffect` dependiente de `query`: `setLoading(true)`, `setError('')`, `fetchTipos(query)`.
+2. `ProductosPage` monta el `useEffect` dependiente de `query`: `setLoading(true)`, `setError('')`, `fetchTipos(query)`.
 3. `fetchTipos` construye `GET /api/tipos/?search=<query>` (o sin `search` si la query está vacía).
 4. `client.js` inyecta `Authorization: Token <token>`.
 5. El backend (`TipoProductoViewSet`) filtra por nombre si viene `search` y responde la lista JSON.
@@ -71,7 +71,7 @@ Funcionalidad que **permite ver el catálogo de productos que vende la franquici
 - El filtro se aplica también en el cliente (`tipos.filter`) además del `search` del backend.
 - Sin paginación: la lista se renderiza completa.
 - No hay acciones de alta/edición desde esta pantalla (solo lectura; eso es de la gestión admin).
-- La ruta y el nombre del componente están invertidos respecto a la semántica correcta (hoy `/inventario` muestra el catálogo); se alinearán en un cambio de código posterior.
+- Sin tarjeta de estado vacío: si no hay tipos cargados, la pantalla queda sin contenido.
 
 ---
 

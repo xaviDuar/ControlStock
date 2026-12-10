@@ -122,6 +122,57 @@ class ProductoCreateApiTests(APITestCase):
         self.assertIn(response.status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))
 
 
+class ProductoListApiTests(APITestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(username='empleado-listado')
+        self.client.force_authenticate(self.user)
+        self.tipo = TipoProducto.objects.create(nombre='PRODUCTO LISTA')
+        self.condicion = CondicionVencimiento.objects.create(
+            id_tipo_producto=self.tipo,
+            metodo='refrigerado',
+            duracion_valor=5,
+            duracion_unidad='DIAS',
+        )
+        self.producto = Producto.objects.create(
+            id_tipo_producto=self.tipo,
+            id_condicion=self.condicion,
+            fecha_elaboracion=date(2026, 1, 1),
+            fecha_vencimiento=date(2026, 2, 1),
+            cantidad=2.5,
+            unidad_medida='kg',
+        )
+
+    def test_get_productos_devuelve_campos_de_lote(self):
+        response = self.client.get('/api/productos/')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        item = response.data[0]
+        for campo in (
+            'id_producto', 'nombre', 'condicion', 'fecha_elaboracion',
+            'fecha_vencimiento', 'cantidad', 'unidad_medida',
+            'costo_unitario', 'proveedor',
+        ):
+            self.assertIn(campo, item)
+        self.assertEqual(item['id_producto'], self.producto.pk)
+        self.assertEqual(item['nombre'], 'PRODUCTO LISTA')
+        self.assertEqual(item['fecha_elaboracion'], '2026-01-01')
+        self.assertEqual(item['fecha_vencimiento'], '2026-02-01')
+        self.assertEqual(item['cantidad'], 2.5)
+        self.assertEqual(item['unidad_medida'], 'kg')
+        self.assertEqual(item['condicion']['metodo'], 'refrigerado')
+        self.assertEqual(item['condicion']['duracion_valor'], 5)
+        self.assertEqual(item['condicion']['duracion_unidad'], 'DIAS')
+        self.assertIsNone(item['condicion']['especial'])
+
+    def test_get_productos_sin_token_es_401(self):
+        self.client.force_authenticate(user=None)
+
+        response = self.client.get('/api/productos/')
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
 class PerfilUsuarioApiTests(APITestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(username='empleado-perfil')
