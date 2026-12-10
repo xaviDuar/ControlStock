@@ -24,11 +24,11 @@ Funcionalidad que **permite filtrar el catálogo de productos por nombre y limpi
 
 | Parte | Archivo | Rol |
 |---|---|---|
-| Estado | `src/frontend/src/pages/InventoryPage.jsx` | `query` controla el input; cada cambio dispara el `useEffect` |
+| Estado | `src/frontend/src/pages/ProductosPage.jsx` | `query` controla el input; cada cambio dispara el `useEffect` |
 | Búsqueda | `src/frontend/src/api/client.js` | `fetchTipos(query)` arma `GET /api/tipos/?search=<query>` |
 | Filtro backend | `src/backend/Inventory/api.py` | `TipoProductoViewSet` con `SearchFilter` y `search_fields=['nombre']` |
-| Filtro cliente | `src/frontend/src/pages/InventoryPage.jsx` | `filtered = query ? tipos.filter(t => t.nombre.toLowerCase().includes(query.toLowerCase())) : tipos` |
-| Limpiar | `src/frontend/src/pages/InventoryPage.jsx` | `setQuery('')` (botón **Limpiar** y **Ver todos**) |
+| Filtro cliente | `src/frontend/src/pages/ProductosPage.jsx` | `filtered = query ? tipos.filter(t => t.nombre.toLowerCase().includes(query.toLowerCase())) : tipos` |
+| Limpiar | `src/frontend/src/pages/ProductosPage.jsx` | `setQuery('')` (botón **Limpiar** y **Ver todos**) |
 
 ### Flujo paso a paso
 
@@ -59,7 +59,6 @@ Funcionalidad que **permite filtrar el catálogo de productos por nombre y limpi
 
 - La búsqueda no es de "tipeo debounce": cada tecla dispara un request al backend.
 - No hay búsqueda por otros campos (proveedor, observaciones) en esta pantalla.
-- La pantalla del catálogo está hoy en `/inventario` (componente `InventoryPage.jsx`); se alineará a `/productos` en un cambio de código posterior.
 
 ---
 
